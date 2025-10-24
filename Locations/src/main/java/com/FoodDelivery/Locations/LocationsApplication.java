@@ -7,8 +7,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class LocationsApplication {
 
 	public static void main(String[] args) {
-
         SpringApplication.run(LocationsApplication.class, args);
 	}
-
 }

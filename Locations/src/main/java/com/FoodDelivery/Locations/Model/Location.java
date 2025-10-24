@@ -1,19 +1,22 @@
 package com.FoodDelivery.Locations.Model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
 @Entity
-@Data
+@Getter @Setter
 public class Location {
-
     @Id
-    private int lId;
-    private String lName;
-    private int rId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int Id;
+    private String name;
     private int pinCode;
-    private List<String> activeDP;
+
+    @JsonManagedReference
+    @OneToMany(mappedBy = "location")
+    private List<Restaurant> restaurant;
 }

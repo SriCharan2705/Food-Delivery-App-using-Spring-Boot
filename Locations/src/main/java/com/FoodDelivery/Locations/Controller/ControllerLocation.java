@@ -9,24 +9,25 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/location")
 public class ControllerLocation {
 
     @Autowired
     private ServiceLocation sl;
 
-    @GetMapping("/getAllL")
+    @GetMapping("/getAll")
     public ResponseEntity<List<Location>> getAllLocations(){
         return sl.getAllLocations();
     }
-    @GetMapping("/getLById")
+    @GetMapping("/getById")
     public ResponseEntity<Location> getLocationById(@RequestParam int id){
         return sl.getLocationById(id);
     }
-    @GetMapping("/getRidsByLid")
-    public ResponseEntity<List<String>> getRestaurantsByLocationId(@RequestParam int id){
-        return sl.getRIdsByLid(id);
+    @GetMapping("/getByPincode")
+    public ResponseEntity<Location> getLocationByPincode(@RequestParam int pincode){
+        return sl.getLocationByPincode(pincode);
     }
-    @PostMapping("/addLocation")
+    @PostMapping("/add")
     public ResponseEntity<Location> addLocation(@RequestBody Location location){
         return sl.addLocation(location);
     }

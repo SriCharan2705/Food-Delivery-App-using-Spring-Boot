@@ -23,11 +23,11 @@ public class ServiceLocation {
         return new ResponseEntity<>(rl.findById(id).get(),HttpStatus.OK);
     }
 
-    public ResponseEntity<List<String>> getRIdsByLid(int id) {
-        return new ResponseEntity<>(rl.findRidByLid(id),HttpStatus.OK);
-    }
-
     public ResponseEntity<Location> addLocation(Location location) {
         return new ResponseEntity<>(rl.save(location),HttpStatus.OK);
+    }
+
+    public ResponseEntity<Location> getLocationByPincode(int pincode) {
+        return new ResponseEntity<>(rl.findLocationByPincode(pincode),HttpStatus.OK);
     }
 }

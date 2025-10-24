@@ -10,6 +10,6 @@ import java.util.List;
 @Repository
 public interface RepoLocation extends JpaRepository<Location,Integer> {
 
-    @Query(value = "SELECT l.rid FROM location l WHERE l.lid = :id",nativeQuery = true)
-    public List<String> findRidByLid(int id);
+    @Query(value = "SELECT * FROM location l WHERE l.pin_code=:pincode",nativeQuery = true)
+    Location findLocationByPincode(int pincode);
 }
